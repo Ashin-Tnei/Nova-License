@@ -71,6 +71,7 @@ Product Api::getProduct(const int64_t& keyId) const
     return Product {};
   }
 
+  std::cout << "busbar limit -- " << data << std::endl; 
   if (!data.compare("Unlimited")) {
     product.setBusbarLimit(busbarLimit_max);
   }

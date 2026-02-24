@@ -20,10 +20,13 @@ NovaSecurity::NovaSecurity()
     auto keys = api.getAccessibleKeys();
 
     for (const auto& key : keys) {
+        std::cout << "key---" << key << std::endl;
         SentinelLogin(key);
 
-        SentinelLogin(Sentinel::FeatureId::Nova);
-        SetLicenseScheme(c_LockSentinel);
+        //if (SentinelLogin(Sentinel::FeatureId::Nova)) {
+        //    SetLicenseScheme(c_LockSentinel);
+        //    break;
+        //}
     }
 
 }
@@ -237,9 +240,9 @@ bool NovaSecurity::SetSentinelLDKLicenseFromEnvVariable()
 }
 
 
-//int main() {
-//    NovaSecurity novaSec;
-//    std::cout << "has nova " << novaSec.HasNova();
-//
-//    return 0;
-//}
+int main() {
+    NovaSecurity novaSec;
+    std::cout << "has nova " << novaSec.HasNova();
+
+    return 0;
+}
