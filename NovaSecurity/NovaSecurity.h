@@ -54,4 +54,13 @@ public:
     bool HasCIMImport() const;
     bool HasBase() const;
     bool HasNova() const;
+    bool hasFeature(int);
 };
+
+extern "C" {
+
+    __declspec(dllexport) bool checkFeature(int id) {
+        return NovaSecurity().hasFeature(id);
+    }
+
+}

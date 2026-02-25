@@ -16,17 +16,17 @@ using namespace IpsaLicenseTypes;
 NovaSecurity::NovaSecurity()
 	: NovaSecurity(0, 0, false)
 {
-    Sentinel::Api api;
-    auto keys = api.getAccessibleKeys();
+    //Sentinel::Api api;
+    //auto keys = api.getAccessibleKeys();
 
-    for (const auto& key : keys) {
-        SentinelLogin(key);
+    //for (const auto& key : keys) {
+    //    SentinelLogin(key);
 
-        if (SentinelLogin(Sentinel::FeatureId::Nova)) {
-            SetLicenseScheme(c_LockSentinel);
-            break;
-        }
-    }
+    //    if (SentinelLogin(Sentinel::FeatureId::Nova)) {
+    //        SetLicenseScheme(c_LockSentinel);
+    //        break;
+    //    }
+    //}
 
 }
 
@@ -125,6 +125,26 @@ bool NovaSecurity::HasNova() const
     if (m_nLicenseScheme == IpsaLicenseTypes::c_LockSentinel) {
         return m_Key->check(Sentinel::FeatureId::Nova);
     }
+    return false;
+}
+
+bool NovaSecurity::hasFeature(int id)
+{
+    Sentinel::FeatureId featureId = static_cast<Sentinel::FeatureId>(id);
+
+    Sentinel::Api api;
+    auto keys = api.getAccessibleKeys();
+
+    for (const auto& key : keys) {
+        SentinelLogin(key);
+
+        if (SentinelLogin(featureId)) {
+            SetLicenseScheme(c_LockSentinel);
+            
+            return true;
+        }
+    }
+
     return false;
 }
 
@@ -239,9 +259,10 @@ bool NovaSecurity::SetSentinelLDKLicenseFromEnvVariable()
 }
 
 
-int main() {
-    NovaSecurity novaSec;
-    std::cout << "has nova " << novaSec.HasNova();
-
-    return 0;
-}
+//int main() {
+//    NovaSecurity novaSec;
+//    //std::cout << "has nova " << novaSec.HasNova();
+//    std::cout << "has nova " << novaSec.hasFeature(16);
+//
+//    return 0;
+//}
